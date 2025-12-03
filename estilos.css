@@ -1,0 +1,947 @@
+/* ===================================
+   VARIÁVEIS CSS
+   =================================== */
+   :root {
+    --marrom-cafeeiro: #3B2F2F;
+    --terracota: #B5654A;
+    --papel-antigo: #E8D8A8;
+    --verde-musgo: #556B2F;
+    --preto-suave: #1A1A1A;
+    --cinza-grafite: #5A5A5A;
+  }
+  
+  /* ===================================
+     RESET CSS
+     =================================== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* ===================================
+     ANIMAÇÕES CSS
+     =================================== */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInTitle {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes ornamentPulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.1);
+    }
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* ===================================
+     BODY
+     =================================== */
+  body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+  
+  /* ===================================
+     CONTAINER PRINCIPAL
+     =================================== */
+  .site-container {
+    min-height: 100vh;
+    background: var(--papel-antigo);
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--preto-suave);
+    padding: 3rem 5%;
+    max-width: 100%;
+    margin: 0;
+    position: relative;
+    transition: transform 0.05s linear;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+  
+  
+  
+  /* ===================================
+     ORNAMENTOS DECORATIVOS
+     =================================== */
+  .ornament-top,
+  .ornament-bottom {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    opacity: 0.6;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  .ornament-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--marrom-cafeeiro), transparent);
+  }
+  
+  .ornament-center {
+    color: var(--marrom-cafeeiro);
+    font-size: 1.5rem;
+    animation: ornamentPulse 3s ease-in-out infinite;
+  }
+  
+  .section-divider {
+    text-align: center;
+    margin: 3rem 0;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  .divider-ornament {
+    color: var(--terracota);
+    font-size: 2rem;
+    opacity: 0.7;
+    display: inline-block;
+    animation: ornamentPulse 4s ease-in-out infinite;
+  }
+  
+  /* ===================================
+     SEÇÃO 1: INTRODUÇÃO
+     =================================== */
+  .section-intro {
+    margin: 3rem 0 4rem 0;
+    text-align: center;
+    padding: 2rem 0;
+    animation: fadeIn 1.2s ease-in-out;
+  }
+  
+  .decorative-border-top,
+  .decorative-border-bottom {
+    height: 3px;
+    background: linear-gradient(to right, 
+      transparent, 
+      var(--marrom-cafeeiro) 20%, 
+      var(--terracota) 50%, 
+      var(--marrom-cafeeiro) 80%, 
+      transparent);
+    margin: 2rem auto;
+    width: 80%;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .title-container {
+    padding: 4rem 3rem;
+    border: 3px double var(--marrom-cafeeiro);
+    background: rgba(255, 255, 255, 0.3);
+    max-width: 900px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    animation: fadeInTitle 1.5s ease-in-out;
+  }
+  
+  .title-container:hover {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 5px 15px rgba(59, 47, 47, 0.15);
+  }
+  
+  .subtitle-top {
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cinza-grafite);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+  
+  .main-title {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 4rem;
+    line-height: 1.1;
+    font-weight: 900;
+    color: var(--marrom-cafeeiro);
+    margin: 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.4s ease;
+  }
+  
+  .main-title:hover {
+    color: var(--terracota);
+    text-shadow: 0 0 15px rgba(181, 101, 74, 0.3);
+  }
+  
+  .subtitle-bottom {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--terracota);
+    margin-top: 1rem;
+  }
+  
+  .intro-text {
+    max-width: 900px;
+    margin: 3rem auto;
+    text-align: justify;
+    line-height: 1.9;
+    font-size: 1.35rem;
+    animation: fadeIn 1.8s ease-in-out;
+  }
+  
+  .intro-text p {
+    margin-bottom: 2rem;
+    text-indent: 2rem;
+  }
+  
+  .first-paragraph {
+    margin-top: 0;
+  }
+  
+  .drop-cap {
+    float: left;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 4.5rem;
+    line-height: 0.8;
+    margin: 0.1rem 0.5rem 0 0;
+    color: var(--terracota);
+    font-weight: 700;
+  }
+  
+  /*SEÇÕES DE CONTEÚDO (SEÇÕES 2-7)*/
+  .section-content,
+  .section-conclusion {
+    margin: 4rem 0;
+    padding: 2rem 0;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--marrom-cafeeiro);
+    padding-bottom: 1rem;
+  }
+  
+  .section-number {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 3rem;
+    color: var(--terracota);
+    font-weight: 700;
+    min-width: 4rem;
+    animation: slideInLeft 0.8s ease-in-out;
+  }
+  
+  .section-title {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 2.5rem;
+    color: var(--marrom-cafeeiro);
+    font-weight: 700;
+    line-height: 1.2;
+    flex: 1;
+    transition: all 0.3s ease;
+    animation: slideInRight 0.8s ease-in-out;
+  }
+  
+  .section-title:hover {
+    color: var(--terracota);
+    text-shadow: 0 0 10px rgba(181, 101, 74, 0.2);
+  }
+  
+  .content-box {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 2.5rem;
+    border: 1px solid var(--terracota);
+    border-left: 5px solid var(--terracota);
+    box-shadow: 0 4px 15px rgba(59, 47, 47, 0.1);
+    animation: fadeIn 1.2s ease-in-out;
+  }
+  
+  .intro-paragraph {
+    font-size: 1.35rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: justify;
+    color: var(--marrom-cafeeiro);
+    font-style: italic;
+  }
+  
+  .subsection-title {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 1.8rem;
+    color: var(--verde-musgo);
+    margin: 2rem 0 1rem 0;
+    font-weight: 700;
+    border-bottom: 2px solid var(--verde-musgo);
+    padding-bottom: 0.5rem;
+  }
+  
+  .content-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin: 2rem 0;
+  }
+  
+  .column-left,
+  .column-right {
+    text-align: justify;
+    line-height: 1.8;
+  }
+  
+  .column-left p,
+  .column-right p {
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+  }
+  
+  /*CAIXAS DE CITAÇÃO*/
+  .quote-box {
+    margin: 3rem 0;
+    padding: 2rem 3rem;
+    background: rgba(181, 101, 74, 0.08);
+    border-left: 5px solid var(--terracota);
+    position: relative;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .quote-mark {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 6rem;
+    color: var(--terracota);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  
+  .quote-text {
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--marrom-cafeeiro);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .quote-author {
+    text-align: right;
+    font-size: 1rem;
+    color: var(--cinza-grafite);
+    font-weight: 600;
+  }
+  
+  /* ===================================
+     SEÇÃO 3: FERROVIAS
+     =================================== */
+  .railway-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 3rem 0;
+    text-align: center;
+  }
+  
+  .info-item {
+    padding: 2rem 1rem;
+    background: rgba(85, 107, 47, 0.08);
+    border: 2px solid var(--verde-musgo);
+    animation: fadeIn 1.5s ease-in-out;
+    transition: all 0.3s ease;
+  }
+  
+  .info-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(85, 107, 47, 0.2);
+  }
+  
+  .info-number {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--verde-musgo);
+    margin-bottom: 0.5rem;
+  }
+  
+  .info-label {
+    font-size: 1.1rem;
+    color: var(--marrom-cafeeiro);
+    line-height: 1.5;
+  }
+  
+  /*SEÇÃO 4: MÁQUINAS AGRÍCOLAS */
+  .machines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2.5rem 0;
+  }
+  
+  .machine-card {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--cinza-grafite);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+    transition: all 0.3s ease;
+  }
+  
+  .machine-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(90, 90, 90, 0.2);
+  }
+  
+  .card-icon {
+    font-size: 3rem;
+    color: var(--terracota);
+    margin-bottom: 1rem;
+  }
+  
+  .card-title {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 1.3rem;
+    color: var(--marrom-cafeeiro);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .card-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: justify;
+    color: var(--preto-suave);
+  }
+  
+  .content-text {
+    margin-top: 2.5rem;
+  }
+  
+  .content-text p {
+    margin-bottom: 1.2rem;
+    text-align: justify;
+    line-height: 1.8;
+    font-size: 1.2rem;
+  }
+  
+  /* ===================================
+     SEÇÃO 5: PRODUTIVIDADE
+     =================================== */
+  .highlight-box {
+    background: rgba(181, 101, 74, 0.1);
+    padding: 1.5rem;
+    border: 2px solid var(--terracota);
+    margin-top: 1rem;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .highlight-title {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 1.3rem;
+    color: var(--terracota);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .highlight-box p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 1rem;
+  }
+  
+  .historical-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 1.5rem 0;
+  }
+  
+  .historical-list li {
+    padding-left: 2rem;
+    position: relative;
+    margin-bottom: 0.8rem;
+    line-height: 1.7;
+  }
+  
+  .historical-list li:before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--verde-musgo);
+    font-size: 1.2rem;
+  }
+  
+  .comparison-table {
+    margin: 2rem 0;
+    border: 2px solid var(--marrom-cafeeiro);
+    overflow: hidden;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .table-header,
+  .table-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    border-bottom: 1px solid var(--marrom-cafeeiro);
+  }
+  
+  .table-header {
+    background: var(--marrom-cafeeiro);
+    color: var(--papel-antigo);
+    font-weight: 700;
+  }
+  
+  .table-row {
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+  
+  .table-row:hover {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  .table-row.highlight-row {
+    background: rgba(85, 107, 47, 0.15);
+    font-weight: 600;
+  }
+  
+  .table-cell {
+    padding: 1rem 1.5rem;
+    border-right: 1px solid var(--marrom-cafeeiro);
+    font-size: 1.1rem;
+  }
+  
+  .table-cell:last-child {
+    border-right: none;
+  }
+  
+  .conclusion-paragraph {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+  }
+  
+  /* ===================================
+     SEÇÃO 6: SAIN
+     =================================== */
+  .sain-intro {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+  
+  .sain-seal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .seal-circle {
+    width: 160px;
+    height: 160px;
+    border: 5px double var(--marrom-cafeeiro);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5);
+    animation: fadeInTitle 1.5s ease-in-out;
+    transition: all 0.3s ease;
+  }
+  
+  .seal-circle:hover {
+    transform: rotate(5deg) scale(1.05);
+    box-shadow: 0 5px 20px rgba(59, 47, 47, 0.2);
+  }
+  
+  .seal-text {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--marrom-cafeeiro);
+    letter-spacing: 0.1em;
+  }
+  
+  .seal-year {
+    font-size: 1.2rem;
+    color: var(--terracota);
+    margin-top: 0.3rem;
+  }
+  
+  .sain-description p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+  }
+  
+  .sain-activities {
+    margin: 2rem 0;
+  }
+  
+  .activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+  
+  .activity-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.4);
+    border-left: 4px solid var(--verde-musgo);
+    animation: fadeIn 1.5s ease-in-out;
+    transition: all 0.3s ease;
+  }
+  
+  .activity-item:hover {
+    transform: translateX(5px);
+    box-shadow: -5px 5px 15px rgba(85, 107, 47, 0.15);
+  }
+  
+  .activity-number {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--verde-musgo);
+    min-width: 50px;
+  }
+  
+  .activity-title {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 1.2rem;
+    color: var(--marrom-cafeeiro);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+  
+  .activity-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: justify;
+  }
+  
+  .sain-impact p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* ===================================
+     SEÇÃO 7: CONCLUSÃO
+     =================================== */
+  .conclusion-content {
+    line-height: 1.8;
+  }
+  
+  .conclusion-points {
+    margin: 2.5rem 0;
+  }
+  
+  .point-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-left: 4px solid var(--terracota);
+    animation: fadeIn 1.5s ease-in-out;
+    transition: all 0.3s ease;
+  }
+  
+  .point-item:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: -5px 5px 15px rgba(181, 101, 74, 0.15);
+  }
+  
+  .point-icon {
+    color: var(--terracota);
+    font-size: 1.5rem;
+    min-width: 30px;
+    margin-top: 0.2rem;
+  }
+  
+  .point-content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    text-align: justify;
+    margin: 0;
+  }
+  
+  .point-content strong {
+    color: var(--marrom-cafeeiro);
+    font-weight: 700;
+  }
+  
+  .final-reflection {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: rgba(85, 107, 47, 0.08);
+    border: 2px solid var(--verde-musgo);
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .final-reflection p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 1.5rem;
+  }
+  
+  .final-reflection p:last-child {
+    margin-bottom: 0;
+  }
+  
+  .final-seal {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 2rem;
+    animation: fadeInTitle 2s ease-in-out;
+  }
+  
+  .seal-ornament {
+    font-size: 2rem;
+    color: var(--terracota);
+    margin-bottom: 1rem;
+    display: inline-block;
+    animation: ornamentPulse 3s ease-in-out infinite;
+  }
+  
+  .final-seal .seal-text {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--marrom-cafeeiro);
+    margin: 0.5rem 0;
+  }
+  
+  .seal-date {
+    font-size: 0.9rem;
+    color: var(--cinza-grafite);
+    font-style: italic;
+  }
+  
+  /* ===================================
+     IMAGENS HISTÓRICAS (TODAS AS SEÇÕES)
+     =================================== */
+  .image-container {
+    margin: 2.5rem 0;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 1.5rem;
+    border: 2px solid var(--cinza-grafite);
+    transition: all 0.3s ease;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .image-container:hover {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 5px 20px rgba(181, 101, 74, 0.2);
+  }
+  
+  .image-placeholder {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    min-height: 200px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(59, 47, 47, 0.1) 0%, rgba(181, 101, 74, 0.1) 100%);
+    border: 3px double var(--marrom-cafeeiro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    font-size: 1.3rem;
+    color: var(--cinza-grafite);
+    font-style: italic;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .image-placeholder img {
+    max-width: 100%;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: all 0.3s ease;
+  }
+  
+  .image-placeholder:hover img {
+    filter: brightness(1.05);
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+  
+  .image-placeholder::before {
+    content: "📷";
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+  
+  .image-placeholder:has(img)::before {
+    display: none;
+  }
+  
+  .image-caption {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--cinza-grafite);
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+  }
+  
+  .image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2.5rem 0;
+  }
+  
+  .image-grid .image-placeholder {
+    min-height: 150px;
+    max-width: 100%;
+  }
+  
+  .image-grid .image-placeholder img {
+    max-height: 300px;
+  }
+  
+  /* ===================================
+     RODAPÉ
+     =================================== */
+  .site-footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--marrom-cafeeiro);
+    font-size: 0.9rem;
+    color: var(--cinza-grafite);
+    letter-spacing: 0.1em;
+    animation: fadeIn 2s ease-in-out;
+  }
+  
+  /* ===================================
+     RESPONSIVIDADE
+     =================================== */
+  
+  @media (max-width: 1024px) {
+    .main-title {
+      font-size: 3rem;
+    }
+    
+    .content-columns,
+    .activity-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .railway-info,
+    .machines-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .sain-intro {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .site-container {
+      padding: 3rem 4%;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .site-container {
+      padding: 2rem 3%;
+    }
+    
+    .main-title {
+      font-size: 2.5rem;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+    }
+    
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    
+    .section-number {
+      font-size: 2rem;
+    }
+    
+    .content-box {
+      padding: 1.5rem;
+    }
+    
+    .table-header,
+    .table-row {
+      grid-template-columns: 1fr;
+    }
+    
+    .table-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--marrom-cafeeiro);
+    }
+    
+    .image-grid {
+      grid-template-columns: 1fr;
+    }
+    
+  
+  }
